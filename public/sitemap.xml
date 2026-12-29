@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kadamba.io/</loc><priority>1.0</priority></url>
+  <url><loc>https://kadamba.io/about</loc><priority>0.8</priority></url>
+  <url><loc>https://kadamba.io/services</loc><priority>0.9</priority></url>
+  <url><loc>https://kadamba.io/industries</loc><priority>0.8</priority></url>
+  <url><loc>https://kadamba.io/solutions</loc><priority>0.8</priority></url>
+  <url><loc>https://kadamba.io/portfolio</loc><priority>0.8</priority></url>
+  <url><loc>https://kadamba.io/portfolio/enterprise-operations-portal</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/portfolio/digital-clinic-hub</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/portfolio/ai-knowledge-assistant</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/portfolio/omnichannel-commerce-storefront</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/technologies</loc><priority>0.7</priority></url>
+  <url><loc>https://kadamba.io/careers</loc><priority>0.8</priority></url>
+  <url><loc>https://kadamba.io/insights</loc><priority>0.7</priority></url>
+  <url><loc>https://kadamba.io/insights/sustainable-frontend-architecture</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/insights/enterprise-rag-security</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/insights/responsive-design-systems</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/insights/cloud-devops-foundations</loc><priority>0.6</priority></url>
+  <url><loc>https://kadamba.io/contact</loc><priority>0.9</priority></url>
+  <url><loc>https://kadamba.io/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>https://kadamba.io/terms-and-conditions</loc><priority>0.4</priority></url>
+</urlset>

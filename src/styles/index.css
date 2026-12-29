@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kadamba-primary: #57952D;
+  --kadamba-secondary: #A6D957;
+  --kadamba-accent: #79B83B;
+  --kadamba-bg: #FFFFFF;
+  --kadamba-dark: #263238;
+  --kadamba-muted: #64748B;
+  --kadamba-border: #E5E7EB;
+  --section-py: clamp(3.5rem, 6vw, 6.75rem);
+  --container-px: clamp(1rem, 3vw, 2rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #263238;
+    background-color: #FFFFFF;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #263238;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .fluid-container {
+    width: 100%;
+    max-width: min(92vw, 84rem);
+    margin-inline: auto;
+    padding-inline: var(--container-px);
+  }
+
+  .fluid-section {
+    padding-block: var(--section-py);
+  }
+
+  .fluid-h1 {
+    font-size: clamp(2.125rem, 4.6vw, 3.65rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .fluid-h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .fluid-lead {
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+    line-height: 1.65;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #57952D;
+}
+
+/* Theatre Curtain Velvet Pleat Texture (Kadamba Button Green #57952D) */
+.curtain-velvet-stage {
+  background-color: #57952D;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(166, 217, 87, 0.28) 0%, transparent 62%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(56, 102, 26, 0.55) 0px,
+      rgba(87, 149, 45, 0.7) 26px,
+      rgba(121, 184, 59, 0.55) 44px,
+      rgba(62, 110, 30, 0.65) 64px,
+      rgba(48, 88, 22, 0.72) 82px
+    );
+  box-shadow:
+    inset 0 -48px 80px rgba(38, 70, 18, 0.45),
+    0 24px 60px rgba(0, 0, 0, 0.35);
+}
