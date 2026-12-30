@@ -6,6 +6,7 @@ import muiTheme from './styles/muiTheme';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
 import TheatreCurtainReveal from './components/animations/TheatreCurtainReveal';
+import SkyBirdsOverlay from './components/animations/SkyBirdsOverlay';
 
 // Lazy-load inner pages for faster initial mobile load
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -36,6 +37,7 @@ export default function App() {
     <ThemeProvider theme={muiTheme}>
       <MotionConfig reducedMotion="user">
         <TheatreCurtainReveal />
+        <SkyBirdsOverlay />
         <BrowserRouter>
           <Suspense fallback={<PageFallback />}>
             <Routes>

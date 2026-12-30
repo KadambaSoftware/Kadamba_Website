@@ -1,0 +1,6 @@
+# Local secrets for Cloudflare Pages Functions (Wrangler).
+# Copy this file to .dev.vars (gitignored) and fill in your Brevo API key for local testing.
+# NEVER commit .dev.vars or real API keys to GitHub.
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=contact@kadamba.io
+BREVO_SENDER_NAME=Kadamba Software

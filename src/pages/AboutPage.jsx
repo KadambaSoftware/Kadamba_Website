@@ -2,7 +2,6 @@ import { Leaf, Shield, Cpu, Globe2, Target, Compass, CheckCircle2 } from 'lucide
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { FadeIn } from '../components/animations/MotionPrimitives';
 import { PrimaryButton, SecondaryButton } from '../components/buttons/Buttons';
-import { TreeCanopyIllustration } from '../components/brand/BotanicalMotifs';
 import { COMPANY } from '../data/company';
 
 const CORE_VALUES = [
@@ -54,8 +53,8 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Clean Typographic Header (Consistent with website theme) */}
-      <section className="border-b border-[#E5E7EB] bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      {/* Clean Typographic Header */}
+      <section className="bg-white pb-10 pt-[clamp(6.5rem,12vw,9.5rem)] sm:pb-12">
         <div className="fluid-container">
           <FadeIn className="max-w-3xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] sm:text-sm">
@@ -74,11 +73,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Unique Editorial Story + Botanical Canopy Anatomy */}
-      <section className="fluid-section bg-white">
+      {/* Editorial Story + Card-Free Kadamba Pillars */}
+      <section className="bg-[#F4F8F1]/55 py-12 sm:py-16">
         <div className="fluid-container">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#57952D]">
                 Our Story
               </p>
@@ -88,7 +87,7 @@ export default function AboutPage() {
               </blockquote>
               <div className="mt-6 space-y-4 text-base leading-relaxed text-[#64748B]">
                 <p>
-                  In nature, the Kadamba tree is celebrated for its deep roots, balanced canopy,
+                  In nature, the Kadamba is celebrated for its deep roots, balanced canopy,
                   and ability to nourish a thriving ecosystem. That metaphor guides every system
                   we design.
                 </p>
@@ -100,27 +99,48 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Botanical Tree Anatomy Diagram (Card-Free) */}
-            <div className="flex flex-col items-center lg:col-span-6">
-              <TreeCanopyIllustration className="h-56 w-auto sm:h-64" />
-              <div className="mt-6 grid w-full grid-cols-2 gap-x-8 gap-y-4 border-t border-[#E5E7EB] pt-6 text-left">
-                <div>
-                  <p className="font-mono text-xs font-bold text-[#57952D]">ROOTS</p>
-                  <p className="mt-1 text-xs text-[#64748B]">Clean code & security foundations</p>
+            <div className="space-y-6 border-l-2 border-[#57952D]/30 pl-6 lg:col-span-5">
+              {[
+                {
+                  label: 'ROOTS',
+                  title: 'Engineering Core',
+                  desc: 'Clean, modular codebases and security-first foundations built to endure.',
+                },
+                {
+                  label: 'BRANCHES',
+                  title: 'Full-Stack & AI',
+                  desc: 'Scalable web, mobile, cloud, and applied AI systems tailored to your workflows.',
+                },
+                {
+                  label: 'LEAVES',
+                  title: 'Human-Centered UX',
+                  desc: 'Intuitive interfaces and digital experiences that unlock measurable growth.',
+                },
+                {
+                  label: 'CANOPY',
+                  title: 'Long-Term Partnership',
+                  desc: 'Dedicated collaboration, transparent delivery, and support well beyond launch.',
+                },
+              ].map((pillar) => (
+                <div key={pillar.label} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-[#57952D] ring-4 ring-[#F4F8F1]"
+                  />
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-bold tracking-wider text-[#57952D]">
+                      {pillar.label}
+                    </span>
+                    <span className="text-[#CBD5E1]">·</span>
+                    <h3 className="font-display text-base font-bold text-[#263238]">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-sm leading-relaxed text-[#64748B]">
+                    {pillar.desc}
+                  </p>
                 </div>
-                <div>
-                  <p className="font-mono text-xs font-bold text-[#57952D]">BRANCHES</p>
-                  <p className="mt-1 text-xs text-[#64748B]">Web, mobile, cloud & AI systems</p>
-                </div>
-                <div>
-                  <p className="font-mono text-xs font-bold text-[#57952D]">LEAVES</p>
-                  <p className="mt-1 text-xs text-[#64748B]">Human-centered UI/UX & growth</p>
-                </div>
-                <div>
-                  <p className="font-mono text-xs font-bold text-[#57952D]">CANOPY</p>
-                  <p className="mt-1 text-xs text-[#64748B]">Long-term client partnership</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -166,7 +186,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values (Minimalist 4-Column Strip) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-[#F8FAFC]">
+      <section className="fluid-section bg-white">
         <div className="fluid-container">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#57952D]">
@@ -193,7 +213,7 @@ export default function AboutPage() {
       </section>
 
       {/* Engineering Philosophy & Horizontal Approach Track */}
-      <section className="fluid-section bg-white">
+      <section className="fluid-section bg-[#F4F8F1]/55">
         <div className="fluid-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -246,23 +266,26 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Clean Bottom CTA */}
-          <div className="mt-16 border-t border-[#E5E7EB] pt-12 text-center">
-            <h2 className="fluid-h2 font-display font-bold text-[#263238]">
-              Ready to Build With Kadamba?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#64748B] sm:text-base">
-              Explore our ten specialized services or connect with our Hyderabad team to discuss
-              your next software initiative.
-            </p>
-            <div className="mt-7 flex flex-col justify-center gap-3.5 sm:flex-row">
-              <PrimaryButton to="/contact" className="w-full sm:w-auto">
-                Get in Touch
-              </PrimaryButton>
-              <SecondaryButton to="/services" className="w-full sm:w-auto">
-                Explore Services
-              </SecondaryButton>
-            </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA Section (Alternating White Background) */}
+      <section className="bg-white py-14 text-center sm:py-16">
+        <div className="fluid-container">
+          <h2 className="fluid-h2 font-display font-bold text-[#263238]">
+            Ready to Build With Kadamba?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-[#64748B] sm:text-base">
+            Explore our ten specialized services or connect with our Hyderabad team to discuss
+            your next software initiative.
+          </p>
+          <div className="mt-7 flex flex-col justify-center gap-3.5 sm:flex-row">
+            <PrimaryButton to="/contact" className="w-full sm:w-auto">
+              Get in Touch
+            </PrimaryButton>
+            <SecondaryButton to="/services" className="w-full sm:w-auto">
+              Explore Services
+            </SecondaryButton>
           </div>
         </div>
       </section>

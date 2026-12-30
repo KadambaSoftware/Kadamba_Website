@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ChevronDown, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 import { Drawer, Collapse } from '@mui/material';
 import Logo from '../common/Logo';
-import ScrollProgressBar from './ScrollProgressBar';
 import { PRIMARY_NAV } from '../../data/navigation';
 import { SERVICES } from '../../data/services';
 import { COMPANY } from '../../data/company';
@@ -19,7 +18,6 @@ export default function Navbar() {
 
   return (
     <>
-      <ScrollProgressBar />
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isScrolled

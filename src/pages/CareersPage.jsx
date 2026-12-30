@@ -7,7 +7,7 @@ import { PrimaryButton, SecondaryButton } from '../components/buttons/Buttons';
 import CareerApplicationForm from '../components/forms/CareerApplicationForm';
 import { OPEN_ROLES, CULTURE_PILLARS } from '../data/careers';
 
-const JOB_CATEGORIES = ['All', 'Engineering', 'AI & Data', 'Design'];
+const JOB_CATEGORIES = ['All', 'Engineering'];
 
 export default function CareersPage() {
   useDocumentTitle(
@@ -31,7 +31,7 @@ export default function CareersPage() {
   return (
     <>
       {/* Clean Typographic Header (no eyebrow card background) */}
-      <section className="border-b border-[#E5E7EB] bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      <section className="bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
         <div className="fluid-container">
           <FadeIn className="max-w-3xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] sm:text-sm">
@@ -49,7 +49,7 @@ export default function CareersPage() {
       </section>
 
       {/* Company Culture (Clean editorial layout without background cards) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-[#F8FAFC]">
+      <section className="fluid-section bg-[#F4F8F1]/55">
         <div className="fluid-container">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#57952D]">

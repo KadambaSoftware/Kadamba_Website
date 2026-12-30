@@ -26,7 +26,6 @@ export default function ContactForm({ defaultService = '' }) {
       phone: '',
       company: '',
       service: defaultService || 'Web Application Development',
-      budget: '',
       message: '',
       botcheck: '',
     },
@@ -171,50 +170,28 @@ export default function ContactForm({ defaultService = '' }) {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <Controller
-          name="service"
-          control={control}
-          rules={{ required: 'Please select a service' }}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              select
-              label="Service Interested In *"
-              fullWidth
-              disabled={submitting}
-              error={!!errors.service}
-              helperText={errors.service?.message}
-            >
-              {SERVICES.map((s) => (
-                <MenuItem key={s.id} value={s.title}>
-                  {s.title}
-                </MenuItem>
-              ))}
-            </TextField>
-          )}
-        />
-
-        <Controller
-          name="budget"
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              select
-              label="Project Budget (Optional)"
-              fullWidth
-              disabled={submitting}
-            >
-              <MenuItem value="">Prefer not to say</MenuItem>
-              <MenuItem value="Under USD $15k">Under USD $15k</MenuItem>
-              <MenuItem value="USD $15k – $50k">USD $15k – $50k</MenuItem>
-              <MenuItem value="USD $50k – $100k">USD $50k – $100k</MenuItem>
-              <MenuItem value="USD $100k+">USD $100k+</MenuItem>
-            </TextField>
-          )}
-        />
-      </div>
+      <Controller
+        name="service"
+        control={control}
+        rules={{ required: 'Please select a service' }}
+        render={({ field }) => (
+          <TextField
+            {...field}
+            select
+            label="Service Interested In *"
+            fullWidth
+            disabled={submitting}
+            error={!!errors.service}
+            helperText={errors.service?.message}
+          >
+            {SERVICES.map((s) => (
+              <MenuItem key={s.id} value={s.title}>
+                {s.title}
+              </MenuItem>
+            ))}
+          </TextField>
+        )}
+      />
 
       <Controller
         name="message"

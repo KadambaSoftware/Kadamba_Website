@@ -1,6 +1,5 @@
 import { CheckCircle2 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { SectionHeading } from '../components/headings/Headings';
 import { FadeIn } from '../components/animations/MotionPrimitives';
 import { SurfaceCard } from '../components/cards/Cards';
 import { PrimaryButton } from '../components/buttons/Buttons';
@@ -14,8 +13,8 @@ export default function SolutionsPage() {
 
   return (
     <>
-      {/* Clean Typographic Header */}
-      <section className="border-b border-[#E5E7EB] bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      {/* Business Solutions Header + 9-Card Grid */}
+      <section className="bg-white pb-12 pt-[clamp(6.5rem,12vw,9.5rem)] sm:pb-16">
         <div className="fluid-container">
           <FadeIn className="max-w-3xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] sm:text-sm">
@@ -30,19 +29,12 @@ export default function SolutionsPage() {
               completed client engagements.
             </p>
           </FadeIn>
-        </div>
-      </section>
 
-      <section className="fluid-section bg-white">
-        <div className="fluid-container">
-          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {SOLUTIONS.map((sol) => (
               <SurfaceCard key={sol.id} className="flex flex-col justify-between">
                 <div>
-                  <span className="inline-block rounded-md bg-[#F4F8F1] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#57952D]">
-                    {sol.category}
-                  </span>
-                  <h2 className="mt-4 font-display text-xl font-bold text-[#263238] sm:text-2xl">
+                  <h2 className="font-display text-xl font-bold text-[#263238] sm:text-2xl">
                     {sol.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
@@ -68,13 +60,16 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="fluid-section border-t border-[#E5E7EB] bg-[#F8FAFC]">
+      <section className="fluid-section bg-[#F4F8F1]/55">
         <div className="fluid-container">
-          <SectionHeading
-            align="center"
-            eyebrow="Engagement Models"
-            title="Flexible Collaboration Models"
-          />
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D]">
+              Engagement Models
+            </p>
+            <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
+              Flexible <span className="text-[#57952D]">Collaboration Models</span>
+            </h2>
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 md:grid-cols-3">
             {ENGAGEMENT_MODELS.map((model) => (
               <SurfaceCard key={model.name}>

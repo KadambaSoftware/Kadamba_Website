@@ -22,7 +22,7 @@ export default function PortfolioPage() {
   return (
     <>
       {/* Clean Typographic Header */}
-      <section className="border-b border-[#E5E7EB] bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      <section className="bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
         <div className="fluid-container">
           <FadeIn className="max-w-3xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] sm:text-sm">
@@ -41,7 +41,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <section className="fluid-section bg-white">
+      <section className="bg-[#F4F8F1]/55 py-12 sm:py-16">
         <div className="fluid-container">
           <div className="mb-10 flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => (

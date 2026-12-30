@@ -83,6 +83,30 @@ export const SOLUTIONS = [
       'Full source-code ownership & maintainability',
     ],
   },
+  {
+    id: 'learning-management-systems',
+    category: 'Example Business Solution',
+    title: 'Learning Management Systems',
+    description:
+      'Interactive digital learning platforms for course delivery, learner assessments, progress tracking, and certification workflows.',
+    highlights: [
+      'Course modules, quizzes & progress analytics',
+      'Instructor, student & admin role portals',
+      'Video, PDF & live-session integrations',
+    ],
+  },
+  {
+    id: 'ecommerce-order-portals',
+    category: 'Example Business Solution',
+    title: 'E-Commerce & Order Portals',
+    description:
+      'Fast, conversion-focused B2B and B2C storefronts with catalog management, checkout, and real-time order fulfillment tracking.',
+    highlights: [
+      'Custom product catalogs & pricing tiers',
+      'Payment gateway & invoice automation',
+      'Real-time order tracking & dispatch sync',
+    ],
+  },
 ];
 
 export const ENGAGEMENT_MODELS = [

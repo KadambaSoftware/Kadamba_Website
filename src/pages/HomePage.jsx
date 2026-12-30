@@ -76,27 +76,37 @@ const SOLUTION_CATEGORIES = [
   {
     title: 'Enterprise Management Systems',
     desc: 'Unified internal platforms connecting operations, resource planning, and executive reporting.',
-    tag: 'Example Solution Category',
+    icon: Building,
+    span: 'lg:col-span-6',
+    features: ['Role-Based Dashboards', 'ERP Modernization'],
   },
   {
     title: 'Healthcare Management Systems',
     desc: 'Appointment scheduling, patient records, and clinician coordination portals built with privacy in mind.',
-    tag: 'Example Solution Category',
+    icon: HeartPulse,
+    span: 'lg:col-span-6',
+    features: ['Patient Portals', 'Privacy-First Records'],
   },
   {
     title: 'Customer Management Platforms',
     desc: 'Tailored CRM workflows, client onboarding portals, and automated service ticketing.',
-    tag: 'Example Solution Category',
+    icon: Users,
+    span: 'lg:col-span-4',
+    features: ['CRM Pipelines', 'Service Ticketing'],
   },
   {
     title: 'SaaS Applications',
     desc: 'Multi-tenant cloud products with role-based access, subscription billing, and analytics.',
-    tag: 'Example Solution Category',
+    icon: Layers,
+    span: 'lg:col-span-4',
+    features: ['Multi-Tenant Cloud', 'Billing & Analytics'],
   },
   {
     title: 'Business Automation Solutions',
     desc: 'AI-assisted document processing, approval pipelines, and cross-system API orchestration.',
-    tag: 'Example Solution Category',
+    icon: Cpu,
+    span: 'lg:col-span-4',
+    features: ['AI Document Flows', 'API Orchestration'],
   },
 ];
 
@@ -104,37 +114,106 @@ const TECH_TABS = [
   {
     key: 'Frontend',
     icon: Globe,
-    items: ['React.js', 'Next.js', 'JavaScript (ES2024)', 'TypeScript', 'Tailwind CSS', 'Material UI', 'Framer Motion'],
+    items: [
+      'React.js',
+      'Next.js',
+      'TypeScript',
+      'JavaScript (ES2024)',
+      'Tailwind CSS',
+      'Material UI',
+      'Framer Motion',
+      'Redux / Zustand',
+      'Vite',
+      'HTML5 & CSS3',
+    ],
   },
   {
     key: 'Backend',
     icon: Server,
-    items: ['Node.js', 'Python (FastAPI / Django)', 'Java (Spring Boot)', 'Go', 'REST & GraphQL APIs'],
+    items: [
+      'Node.js',
+      'Express.js',
+      'Python (FastAPI / Django)',
+      'Java (Spring Boot)',
+      'Go (Golang)',
+      'RESTful APIs',
+      'GraphQL',
+      'WebSockets',
+      'Microservices',
+    ],
   },
   {
     key: 'Mobile',
     icon: Smartphone,
-    items: ['React Native', 'Flutter', 'Swift (iOS)', 'Kotlin (Android)', 'Progressive Web Apps'],
+    items: [
+      'React Native',
+      'Flutter',
+      'Swift (iOS)',
+      'Kotlin (Android)',
+      'Progressive Web Apps',
+      'Expo',
+      'Firebase',
+      'Offline-First Sync',
+      'App Store & Play Deploy',
+    ],
   },
   {
     key: 'Databases',
     icon: Database,
-    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Elasticsearch / Vector DBs'],
+    items: [
+      'PostgreSQL',
+      'MongoDB',
+      'MySQL',
+      'Redis',
+      'Elasticsearch',
+      'Vector DBs (pgvector)',
+      'Supabase',
+      'DynamoDB',
+      'Prisma / Drizzle ORM',
+    ],
   },
   {
     key: 'Cloud',
     icon: CloudCog,
-    items: ['Amazon Web Services (AWS)', 'Google Cloud Platform (GCP)', 'Microsoft Azure', 'Cloudflare'],
+    items: [
+      'AWS',
+      'Google Cloud (GCP)',
+      'Microsoft Azure',
+      'Cloudflare',
+      'Vercel',
+      'AWS Lambda',
+      'S3 & CloudFront',
+      'Auto-Scaling',
+    ],
   },
   {
     key: 'DevOps',
     icon: Terminal,
-    items: ['Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD Pipelines'],
+    items: [
+      'Docker',
+      'Kubernetes',
+      'Terraform',
+      'GitHub Actions',
+      'CI/CD Pipelines',
+      'Nginx',
+      'Prometheus & Grafana',
+      'Linux Administration',
+      'Zero-Downtime Releases',
+    ],
   },
   {
     key: 'AI & Machine Learning',
     icon: BrainCircuit,
-    items: ['PyTorch', 'LangChain', 'RAG Architectures', 'OpenAI / Gemini APIs', 'Predictive Analytics'],
+    items: [
+      'PyTorch',
+      'LangChain',
+      'RAG Pipelines',
+      'OpenAI / Gemini',
+      'Hugging Face',
+      'AI Agents',
+      'Computer Vision',
+      'Predictive Analytics',
+    ],
   },
 ];
 
@@ -173,53 +252,67 @@ const WHY_KADAMBA = [
 
 const PROCESS_STEPS = [
   {
-    step: '01',
     title: 'Discover',
     icon: Search,
     desc: 'Align on business goals, user needs, and technical scope.',
+    details:
+      'We conduct stakeholder workshops, audit existing systems, and map user journeys to uncover constraints and high-impact opportunities early.',
     outcome: 'Clear requirements, risk map & project brief.',
+    highlights: ['Stakeholder Workshops', 'Technical Audit', 'Scope Definition'],
   },
   {
-    step: '02',
     title: 'Plan',
     icon: ListChecks,
     desc: 'Define architecture, milestones, and delivery roadmap.',
+    details:
+      'Our architects select the right tech stack, design scalable data models, and break delivery into predictable, transparent sprint milestones.',
     outcome: 'System blueprint, stack choice & sprint schedule.',
+    highlights: ['System Architecture', 'Sprint Roadmap', 'Resource Plan'],
   },
   {
-    step: '03',
     title: 'Design',
     icon: PenTool,
     desc: 'Craft intuitive wireframes, UI systems, and prototypes.',
+    details:
+      'We translate product flows into clean, accessible interfaces, interactive prototypes, and reusable design tokens tailored to your brand.',
     outcome: 'Responsive Figma designs & component tokens.',
+    highlights: ['UX Wireframes', 'Design System', 'Interactive Prototypes'],
   },
   {
-    step: '04',
     title: 'Develop',
     icon: Terminal,
     desc: 'Write clean, modular frontend, backend, and AI code.',
+    details:
+      'Dedicated engineers build resilient APIs, responsive interfaces, and intelligent workflows in short iterations backed by peer code reviews.',
     outcome: 'Iterative builds with peer-reviewed code.',
+    highlights: ['Modular Codebase', 'API & AI Integration', 'Peer Code Reviews'],
   },
   {
-    step: '05',
     title: 'Test',
     icon: FlaskConical,
     desc: 'Validate functionality, responsiveness, and security.',
+    details:
+      'Every release undergoes automated testing, cross-browser and mobile checks, performance profiling, and security-first verification.',
     outcome: 'Cross-device QA & accessibility verification.',
+    highlights: ['Automated QA', 'Security Checks', 'Performance Tuning'],
   },
   {
-    step: '06',
     title: 'Deploy',
     icon: UploadCloud,
     desc: 'Ship smoothly with automated CI/CD and monitoring.',
+    details:
+      'We configure zero-downtime deployment pipelines, cloud infrastructure, observability dashboards, and automated rollback safeguards.',
     outcome: 'Zero-surprise release on reliable cloud infra.',
+    highlights: ['CI/CD Pipelines', 'Cloud Provisioning', 'Live Monitoring'],
   },
   {
-    step: '07',
     title: 'Support',
     icon: LifeBuoy,
     desc: 'Provide ongoing maintenance, optimization, and growth.',
+    details:
+      'Post-launch, we stay actively engaged with proactive updates, SLA-backed monitoring, and continuous feature evolution as your business scales.',
     outcome: 'Continuous enhancements & long-term partnership.',
+    highlights: ['Proactive Updates', '24/7 Observability', 'Feature Evolution'],
   },
 ];
 
@@ -262,14 +355,13 @@ const DEMO_PROJECTS = [
   },
 ];
 
-function SectionEyebrow({ number, label, center = false }) {
+function SectionEyebrow({ label, center = false }) {
   return (
     <p
-      className={`font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] ${
-        center ? 'text-center' : ''
-      }`}
+      className={`font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] ${center ? 'text-center' : ''
+        }`}
     >
-      {number ? `${number} · ${label}` : label}
+      {label}
     </p>
   );
 }
@@ -344,15 +436,10 @@ export default function HomePage() {
               </FadeIn>
             </div>
 
-            {/* Right Interactive Kadamba Logo-Inspired Tree */}
+            {/* Right Interactive Kadamba Tree */}
             <div className="lg:col-span-5">
               <FadeIn delay={0.12}>
                 <div className="pt-2 lg:pl-6 lg:pt-0">
-                  <div className="mb-2">
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#57952D]">
-                      Living Canopy Architecture
-                    </span>
-                  </div>
                   <InteractiveKadambaTree
                     activeKey={activePillar}
                     onSelect={setActivePillar}
@@ -364,7 +451,7 @@ export default function HomePage() {
         </div>
 
         {/* Subtle Architectural Capability Ticker Band */}
-        <div className="border-y border-[#E5E7EB] bg-[#F8FAFC] py-3.5">
+        <div className="bg-[#F8FAFC] py-3.5">
           <div className="fluid-container flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#64748B] sm:justify-between">
             <span>Web & Mobile Platforms</span>
             <span className="hidden text-[#A6D957] sm:inline">•</span>
@@ -378,11 +465,11 @@ export default function HomePage() {
       </section>
 
       {/* 2. COMPANY INTRODUCTION (CARD-FREE EDITORIAL SPLIT) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-white">
+      <section className="fluid-section bg-[#F4F8F1]/55">
         <div className="fluid-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
-              <SectionEyebrow number="01" label="Who We Are" />
+              <SectionEyebrow label="Who We Are" />
               <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
                 A Technology Partner Built for{' '}
                 <span className="text-[#57952D]">Long-Term Growth</span>
@@ -420,23 +507,27 @@ export default function HomePage() {
       </section>
 
       {/* 3. INTERACTIVE SERVICES STUDIO (ALL 10 SERVICES) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-[#F8FAFC]">
+      <section className="bg-white py-10 sm:py-12">
         <div className="fluid-container">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <SectionEyebrow number="02" label="Our Services" />
+          <div className="relative flex flex-col items-center text-center">
+            <div className="mx-auto max-w-2xl">
+              <SectionEyebrow label="Our Services" center />
               <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
                 Ten Specialized Engineering &{' '}
                 <span className="text-[#57952D]">Consulting Practices</span>
               </h2>
             </div>
-            <GhostLinkButton to="/services" className="shrink-0">
-              Explore all 10 services
-            </GhostLinkButton>
+            <Link
+              to="/services"
+              className="mt-4 inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#57952D] px-5 py-2 text-xs font-semibold text-white shadow-greenGlow transition-all hover:-translate-y-0.5 hover:bg-[#79B83B] md:absolute md:bottom-1 md:right-0 md:mt-0 lg:px-6 lg:text-sm"
+            >
+              Explore ALL
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           {/* Desktop Interactive Studio (lg+) */}
-          <div className="mt-12 hidden gap-10 lg:grid lg:grid-cols-12">
+          <div className="mt-8 hidden gap-10 lg:grid lg:grid-cols-12">
             <div className="grid grid-cols-2 gap-x-6 gap-y-2 lg:col-span-6">
               {SERVICES.map((service, idx) => {
                 const Icon = SERVICE_ICONS[service.icon] || Code2;
@@ -447,16 +538,14 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setActiveServiceIdx(idx)}
                     onMouseEnter={() => setActiveServiceIdx(idx)}
-                    className={`flex items-center gap-3 border-b py-3.5 text-left transition-colors ${
-                      active
-                        ? 'border-[#57952D] text-[#57952D]'
-                        : 'border-[#E5E7EB] text-[#263238] hover:border-[#79B83B]'
-                    }`}
+                    className={`flex items-center gap-3 border-b py-3.5 text-left transition-colors ${active
+                      ? 'border-[#57952D] text-[#57952D]'
+                      : 'border-[#E5E7EB] text-[#263238] hover:border-[#79B83B]'
+                      }`}
                   >
                     <Icon
-                      className={`h-4 w-4 shrink-0 ${
-                        active ? 'text-[#57952D]' : 'text-[#64748B]'
-                      }`}
+                      className={`h-4 w-4 shrink-0 ${active ? 'text-[#57952D]' : 'text-[#64748B]'
+                        }`}
                     />
                     <span className="truncate font-display text-sm font-bold">
                       {service.title}
@@ -466,66 +555,96 @@ export default function HomePage() {
               })}
             </div>
 
-            {/* Live Charcoal Blueprint Stage */}
+            {/* Live Charcoal Blueprint Stage (Real Book Page-Turn) */}
             <div className="lg:col-span-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeService.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.22 }}
-                  className="flex h-full flex-col justify-between rounded-2xl bg-[#263238] p-8 text-white shadow-elevated"
+              {/* Outer Bound Book Cover & Stacked Page Edges */}
+              <div className="relative rounded-2xl bg-[#1B2428] p-1.5 pr-2.5 pb-2.5 shadow-elevated">
+                {/* Stacked Page Edge Layers (Right & Bottom) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-2 right-1 w-1.5 rounded-r-xl border-r border-white/15 bg-[#324148]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-2 bottom-1 h-1.5 rounded-b-xl border-b border-white/15 bg-[#324148]"
+                />
+
+                {/* Book Page Viewport with 3D Perspective */}
+                <div
+                  className="relative min-h-[430px] overflow-hidden rounded-xl bg-[#263238]"
+                  style={{ perspective: '1800px' }}
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#57952D] text-white">
-                        <ActiveServiceIcon className="h-5 w-5" />
-                      </div>
-                      <span className="font-mono text-xs text-[#A6D957]">
-                        {String(activeServiceIdx + 1).padStart(2, '0')} / 10
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 font-display text-2xl font-bold text-white">
-                      {activeService.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {activeService.introduction}
-                    </p>
-
-                    <div className="mt-6 space-y-2 border-t border-white/10 pt-5">
-                      {activeService.capabilities.slice(0, 3).map((cap) => (
-                        <div key={cap} className="flex items-center gap-2 text-xs text-slate-200">
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#A6D957]" />
-                          <span>{cap}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap gap-1.5">
-                      {activeService.tech.slice(0, 4).map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] text-slate-200"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-7 border-t border-white/10 pt-5">
-                    <Link
-                      to={`/services#${activeService.id}`}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#A6D957] hover:text-white"
+                  <AnimatePresence initial={false}>
+                    <motion.div
+                      key={activeService.id}
+                      initial={{ rotateY: -88, opacity: 0.92 }}
+                      animate={{ rotateY: 0, opacity: 1 }}
+                      exit={{ opacity: 0, transition: { duration: 0.42, delay: 0.08 } }}
+                      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                      style={{
+                        transformOrigin: 'left center',
+                        transformStyle: 'preserve-3d',
+                        backfaceVisibility: 'hidden',
+                      }}
+                      className="absolute inset-0 z-20 flex flex-col justify-between rounded-xl bg-[#263238] p-8 text-white"
                     >
-                      Learn More about {activeService.title}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                      {/* Bound Spine Crease Shadow */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-black/40 via-black/15 to-transparent"
+                      />
+
+                      <div className="relative z-10">
+                        <div className="flex items-center justify-between">
+                          <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#57952D] text-white">
+                            <ActiveServiceIcon className="h-5 w-5" />
+                          </div>
+                          <span className="font-mono text-xs text-[#A6D957]">
+                            {String(activeServiceIdx + 1).padStart(2, '0')} / 10
+                          </span>
+                        </div>
+
+                        <h3 className="mt-5 font-display text-2xl font-bold text-white">
+                          {activeService.title}
+                        </h3>
+                        <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                          {activeService.introduction}
+                        </p>
+
+                        <div className="mt-6 space-y-2 border-t border-white/10 pt-5">
+                          {activeService.capabilities.slice(0, 3).map((cap) => (
+                            <div key={cap} className="flex items-center gap-2 text-xs text-slate-200">
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#A6D957]" />
+                              <span>{cap}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="mt-5 flex flex-wrap gap-1.5">
+                          {activeService.tech.slice(0, 4).map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] text-slate-200"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="relative z-10 mt-7 border-t border-white/10 pt-5">
+                        <Link
+                          to={`/services#${activeService.id}`}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#A6D957] hover:text-white"
+                        >
+                          Learn More about {activeService.title}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -559,22 +678,26 @@ export default function HomePage() {
       </section>
 
       {/* 4. INDUSTRIES SECTION (CARD-FREE 8-SECTOR GRID) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-white">
+      <section className="bg-[#F4F8F1]/55 py-10 sm:py-12">
         <div className="fluid-container">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <SectionEyebrow number="03" label="Industries We Serve" />
+          <div className="relative flex flex-col items-center text-center">
+            <div className="mx-auto max-w-2xl">
+              <SectionEyebrow label="Industries We Serve" center />
               <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
                 Tailored Software Across{' '}
                 <span className="text-[#57952D]">Eight Core Sectors</span>
               </h2>
             </div>
-            <GhostLinkButton to="/industries" className="shrink-0">
-              Explore all industries
-            </GhostLinkButton>
+            <Link
+              to="/industries"
+              className="mt-4 inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#57952D] px-5 py-2 text-xs font-semibold text-white shadow-greenGlow transition-all hover:-translate-y-0.5 hover:bg-[#79B83B] md:absolute md:bottom-1 md:right-0 md:mt-0 lg:px-6 lg:text-sm"
+            >
+              Explore ALL
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {HOME_INDUSTRIES.map((ind, i) => {
               const Icon = ind.icon;
               return (
@@ -594,72 +717,89 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SOLUTIONS SECTION (EDITORIAL LIST) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-[#F4F8F1]/55">
+      {/* 5. SOLUTIONS SECTION (ASYMMETRIC INTERACTIVE BENTO) */}
+      <section className="bg-white py-10 sm:py-12">
         <div className="fluid-container">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <SectionEyebrow number="04" label="Solution Categories" />
-              <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
+          <div className="relative flex flex-col items-center text-center">
+            <div className="mx-auto max-w-4xl">
+              <SectionEyebrow label="Solution Categories" center />
+              <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238] lg:whitespace-nowrap">
                 Business-Focused{' '}
                 <span className="text-[#57952D]">Software Solutions</span>
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#64748B] sm:text-base">
+              <p className="mx-auto mt-2 max-w-2xl text-sm text-[#64748B] sm:text-base">
                 Representative solution categories we architect and customize—distinct from
                 completed client engagements.
               </p>
             </div>
-            <GhostLinkButton to="/solutions" className="shrink-0">
-              View all 7 solutions
-            </GhostLinkButton>
+            <Link
+              to="/solutions"
+              className="mt-4 inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#57952D] px-5 py-2 text-xs font-semibold text-white shadow-greenGlow transition-all hover:-translate-y-0.5 hover:bg-[#79B83B] md:absolute md:bottom-1 md:right-0 md:mt-0 lg:px-6 lg:text-sm"
+            >
+              Explore All
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="mt-10 divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
-            {SOLUTION_CATEGORIES.map((sol, idx) => (
-              <div
-                key={sol.title}
-                className="flex flex-col justify-between gap-4 py-6 md:flex-row md:items-center"
-              >
-                <div className="flex items-start gap-5 md:items-center">
-                  <span className="font-mono text-xs font-bold text-[#57952D]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+            {SOLUTION_CATEGORIES.map((sol) => {
+              const Icon = sol.icon;
+              return (
+                <Link
+                  key={sol.title}
+                  to="/solutions"
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC]/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#57952D] hover:bg-white hover:shadow-elevated ${sol.span}`}
+                >
+                  {/* Subtle top green accent bar on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#57952D] to-[#A6D957] transition-transform duration-300 group-hover:scale-x-100"
+                  />
+
                   <div>
-                    <h3 className="font-display text-lg font-bold text-[#263238] sm:text-xl">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#57952D] shadow-soft transition-colors group-hover:border-[#57952D] group-hover:bg-[#57952D] group-hover:text-white">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-[#64748B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#57952D]" />
+                    </div>
+
+                    <h3 className="mt-4 font-display text-lg font-bold text-[#263238] transition-colors group-hover:text-[#57952D] sm:text-xl">
                       {sol.title}
                     </h3>
-                    <p className="mt-1 text-sm text-[#64748B]">{sol.desc}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                      {sol.desc}
+                    </p>
                   </div>
-                </div>
-                <div className="flex shrink-0 items-center gap-4 pl-8 md:pl-0">
-                  <span className="font-mono text-[11px] font-semibold text-[#57952D]">
-                    {sol.tag}
-                  </span>
-                  <Link
-                    to="/solutions"
-                    aria-label={`Explore ${sol.title}`}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#57952D] transition-colors hover:border-[#57952D] hover:bg-[#57952D] hover:text-white"
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            ))}
+
+                  <div className="mt-5 flex flex-wrap gap-2 pt-2">
+                    {sol.features.map((feat) => (
+                      <span
+                        key={feat}
+                        className="rounded-full border border-[#E5E7EB] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#263238] transition-colors group-hover:border-[#A6D957] group-hover:bg-[#F4F8F1] group-hover:text-[#57952D]"
+                      >
+                        {feat}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* 6. TECHNOLOGY EXPERTISE (ANIMATED PILL MATRIX) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-white">
+      <section className="bg-[#F4F8F1]/55 py-10 sm:py-12">
         <div className="fluid-container">
           <div className="mx-auto max-w-2xl text-center">
-            <SectionEyebrow number="05" label="Technology Expertise" center />
+            <SectionEyebrow label="Technology Expertise" center />
             <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
               Modern Stack Across <span className="text-[#57952D]">Every Layer</span>
             </h2>
           </div>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-2 sm:mt-10">
+          <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8">
             {TECH_TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeTechTab === tab.key;
@@ -668,11 +808,10 @@ export default function HomePage() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTechTab(tab.key)}
-                  className={`relative inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                    active
-                      ? 'text-white'
-                      : 'border border-[#E5E7EB] bg-white text-[#263238] hover:border-[#57952D] hover:text-[#57952D]'
-                  }`}
+                  className={`relative inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${active
+                    ? 'text-white'
+                    : 'border border-[#E5E7EB] bg-white text-[#263238] hover:border-[#57952D] hover:text-[#57952D]'
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -695,7 +834,7 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="mx-auto mt-8 max-w-4xl border-y border-[#E5E7EB] py-8"
+              className="mx-auto mt-6 max-w-4xl border-y border-[#E5E7EB] py-6"
             >
               <div className="flex flex-wrap items-center justify-center gap-3">
                 {currentTech.items.map((tech) => (
@@ -714,17 +853,17 @@ export default function HomePage() {
       </section>
 
       {/* 7. WHY CHOOSE KADAMBA? (CARD-FREE 6-PILLAR GRID) */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-[#F8FAFC]">
+      <section className="bg-white py-10 sm:py-12">
         <div className="fluid-container">
-          <div className="max-w-2xl">
-            <SectionEyebrow number="06" label="Why Choose Kadamba" />
+          <div className="mx-auto max-w-2xl text-center">
+            <SectionEyebrow label="Why Choose Kadamba" center />
             <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
               Engineering Built on{' '}
               <span className="text-[#57952D]">Trust, Clarity & Craft</span>
             </h2>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_KADAMBA.map((item) => {
               const Icon = item.icon;
               return (
@@ -742,17 +881,22 @@ export default function HomePage() {
       </section>
 
       {/* 8. INTERACTIVE DEVELOPMENT PROCESS STEPPER */}
-      <section className="fluid-section border-b border-[#E5E7EB] bg-white">
+      <section className="bg-[#F4F8F1]/55 py-10 sm:py-12">
         <div className="fluid-container">
           <div className="mx-auto max-w-2xl text-center">
-            <SectionEyebrow number="07" label="Development Process" center />
+            <SectionEyebrow label="Development Process" center />
             <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
               A Structured Seven-Stage{' '}
               <span className="text-[#57952D]">Delivery Lifecycle</span>
             </h2>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="relative mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+            {/* Subtle connecting track behind circles on desktop */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[7%] right-[7%] top-7 hidden h-[2px] bg-[#E5E7EB] lg:block"
+            />
             {PROCESS_STEPS.map((stage, idx) => {
               const Icon = stage.icon;
               const active = activeProcessIdx === idx;
@@ -761,23 +905,20 @@ export default function HomePage() {
                   key={stage.title}
                   type="button"
                   onClick={() => setActiveProcessIdx(idx)}
-                  className={`relative flex flex-col items-start border-t-2 pt-4 text-left transition-all ${
-                    active ? 'border-[#57952D]' : 'border-[#E5E7EB] hover:border-[#79B83B]'
-                  }`}
+                  className="group relative z-10 flex flex-col items-center text-center focus:outline-none"
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <span
-                      className={`font-mono text-xs font-bold ${
-                        active ? 'text-[#57952D]' : 'text-[#64748B]'
+                  <div
+                    className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 transition-all duration-200 ${active
+                      ? 'scale-105 border-[#57952D] bg-[#57952D] text-white shadow-greenGlow'
+                      : 'border-[#E5E7EB] bg-white text-[#64748B] group-hover:border-[#57952D] group-hover:text-[#57952D]'
                       }`}
-                    >
-                      {stage.step}
-                    </span>
-                    <Icon
-                      className={`h-4 w-4 ${active ? 'text-[#57952D]' : 'text-[#64748B]'}`}
-                    />
+                  >
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <p className="mt-2 font-display text-sm font-bold text-[#263238]">
+                  <p
+                    className={`mt-2.5 font-display text-sm font-bold transition-colors ${active ? 'text-[#57952D]' : 'text-[#263238] group-hover:text-[#57952D]'
+                      }`}
+                  >
                     {stage.title}
                   </p>
                 </button>
@@ -786,52 +927,80 @@ export default function HomePage() {
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStage.title}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-              className="mx-auto mt-8 max-w-4xl border-l-[3px] border-[#57952D] bg-[#F4F8F1]/60 p-6 sm:flex sm:items-center sm:justify-between sm:gap-8"
-            >
-              <div>
-                <span className="font-mono text-xs font-semibold text-[#57952D]">
-                  STAGE {activeStage.step} · {activeStage.title.toUpperCase()}
-                </span>
-                <p className="mt-1.5 font-display text-lg font-bold text-[#263238]">
-                  {activeStage.desc}
-                </p>
-              </div>
-              <div className="mt-4 shrink-0 sm:mt-0 sm:text-right">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57952D]">
-                  Deliverable Focus
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-[#263238]">
-                  {activeStage.outcome}
-                </p>
-              </div>
-            </motion.div>
+            {(() => {
+              const ActiveStageIcon = activeStage.icon;
+              return (
+                <motion.div
+                  key={activeStage.title}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="mt-8 grid w-full grid-cols-1 gap-8 pt-2 md:grid-cols-12 md:items-center"
+                >
+                  <div className="md:col-span-7">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#57952D] shadow-soft">
+                        <ActiveStageIcon className="h-5 w-5" />
+                      </span>
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#57952D]">
+                        {activeStage.title}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-lg font-bold text-[#263238] sm:text-xl">
+                      {activeStage.desc}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                      {activeStage.details}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 md:col-span-5 md:border-l md:border-[#E5E7EB] md:pl-8 md:pt-0">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#57952D]">
+                      Deliverable Focus
+                    </p>
+                    <p className="mt-1.5 text-sm font-semibold text-[#263238]">
+                      {activeStage.outcome}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {activeStage.highlights.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full border border-[#A6D957]/60 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[#57952D]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })()}
           </AnimatePresence>
         </div>
       </section>
 
       {/* 9. FEATURED DEMONSTRATION PROJECTS */}
-      <section className="fluid-section bg-white">
+      <section className="bg-white py-10 sm:py-12">
         <div className="fluid-container">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <SectionEyebrow number="08" label="Portfolio Preview" />
+          <div className="relative flex flex-col items-center text-center">
+            <div className="mx-auto max-w-2xl">
+              <SectionEyebrow label="Portfolio Preview" center />
               <h2 className="fluid-h2 mt-3 font-display font-extrabold text-[#263238]">
                 Featured{' '}
                 <span className="text-[#57952D]">Demonstration Projects</span>
               </h2>
             </div>
-            <GhostLinkButton to="/portfolio" className="shrink-0">
+            <Link
+              to="/portfolio"
+              className="mt-4 inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#57952D] px-5 py-2 text-xs font-semibold text-white shadow-greenGlow transition-all hover:-translate-y-0.5 hover:bg-[#79B83B] md:absolute md:bottom-1 md:right-0 md:mt-0 lg:px-6 lg:text-sm"
+            >
               View full portfolio
-            </GhostLinkButton>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {DEMO_PROJECTS.map((project) => (
               <div
                 key={project.id}
@@ -900,10 +1069,10 @@ export default function HomePage() {
       </section>
 
       {/* 10. CAREERS PREVIEW (CLEAN SPLIT) */}
-      <section className="border-t border-[#E5E7EB] bg-[#F8FAFC] py-14 sm:py-16">
-        <div className="fluid-container flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <SectionEyebrow label="Careers at Kadamba" />
+      <section className="bg-[#F4F8F1]/55 py-14 sm:py-16">
+        <div className="fluid-container flex flex-col items-center text-center">
+          <div className="mx-auto max-w-2xl">
+            <SectionEyebrow label="Careers at Kadamba" center />
             <h2 className="fluid-h2 mt-2 font-display font-bold text-[#263238]">
               Grow Your Craft With Us
             </h2>
@@ -912,7 +1081,7 @@ export default function HomePage() {
               care deeply about clean architecture and meaningful software.
             </p>
           </div>
-          <PrimaryButton to="/careers" className="w-full shrink-0 sm:w-auto">
+          <PrimaryButton to="/careers" className="mt-6 w-full sm:w-auto">
             Explore Open Roles
           </PrimaryButton>
         </div>

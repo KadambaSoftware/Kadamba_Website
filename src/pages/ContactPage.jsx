@@ -18,7 +18,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Clean Typographic Header (no eyebrow card background) */}
-      <section className="border-b border-[#E5E7EB] bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      <section className="bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
         <div className="fluid-container">
           <FadeIn className="max-w-3xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] sm:text-sm">
@@ -37,7 +37,7 @@ export default function ContactPage() {
       </section>
 
       {/* Equal 50/50 Split: Contact Information & Send Us a Message (No background cards) */}
-      <section className="fluid-section bg-white">
+      <section className="bg-[#F4F8F1]/55 py-10 sm:py-12">
         <div className="fluid-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left Half: Contact Information */}
@@ -135,7 +135,7 @@ export default function ContactPage() {
       </section>
 
       {/* Full-Width Location Map */}
-      <section className="w-full border-t border-[#E5E7EB] bg-[#F8FAFC]">
+      <section className="w-full bg-white">
         <div className="w-full">
           <iframe
             title="Kadamba Software Private Limited — Madhapur, Hyderabad Location Map"

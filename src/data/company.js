@@ -18,7 +18,7 @@ export const COMPANY = {
   globalPresence: ['Hyderabad (HQ)', 'Global Remote Delivery'],
   socials: [
     { label: 'LinkedIn', href: '#linkedin-placeholder' },
-    { label: 'GitHub', href: '#github-placeholder' },
+    { label: 'GitHub', href: 'https://github.com/KadambaSoftware' },
     { label: 'X (Twitter)', href: '#x-placeholder' },
   ],
 };

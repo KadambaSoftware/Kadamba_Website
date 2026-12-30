@@ -41,7 +41,7 @@ export default function IndustriesPage() {
   return (
     <>
       {/* Clean Typographic Header */}
-      <section className="border-b border-[#E5E7EB] bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      <section className="bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
         <div className="fluid-container">
           <FadeIn className="max-w-3xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] sm:text-sm">
@@ -60,7 +60,7 @@ export default function IndustriesPage() {
       </section>
 
       {/* Sector Filter + Card-Free Editorial Grid */}
-      <section className="fluid-section bg-white">
+      <section className="bg-[#F4F8F1]/55 py-12 sm:py-16">
         <div className="fluid-container">
           {/* Pill Filter Bar */}
           <div className="mb-12 flex flex-wrap gap-2">
@@ -141,19 +141,23 @@ export default function IndustriesPage() {
             })}
           </div>
 
-          <div className="mt-16 border-t border-[#E5E7EB] pt-12 text-center">
-            <h2 className="fluid-h2 font-display font-bold text-[#263238]">
-              Looking for Industry-Specific Software?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#64748B] sm:text-base">
-              Speak with our team to explore how we can design and engineer a solution tailored to
-              your sector.
-            </p>
-            <div className="mt-7">
-              <PrimaryButton to="/contact" className="w-full sm:w-auto">
-                Discuss Your Industry Needs
-              </PrimaryButton>
-            </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA Section */}
+      <section className="bg-white py-14 text-center sm:py-16">
+        <div className="fluid-container">
+          <h2 className="fluid-h2 font-display font-bold text-[#263238]">
+            Looking for Industry-Specific Software?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-[#64748B] sm:text-base">
+            Speak with our team to explore how we can design and engineer a solution tailored to
+            your sector.
+          </p>
+          <div className="mt-7">
+            <PrimaryButton to="/contact" className="w-full sm:w-auto">
+              Discuss Your Industry Needs
+            </PrimaryButton>
           </div>
         </div>
       </section>

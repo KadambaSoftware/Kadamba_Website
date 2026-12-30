@@ -60,9 +60,9 @@ export default function Footer() {
     },
     {
       label: 'GitHub',
-      href: '#github-placeholder',
+      href: 'https://github.com/KadambaSoftware',
       icon: GitHubIcon,
-      external: false,
+      external: true,
     },
     {
       label: 'Naukri',

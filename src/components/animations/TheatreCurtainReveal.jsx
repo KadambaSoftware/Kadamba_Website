@@ -1,43 +1,51 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import kadambaFooterLogo from '../../assets/KadambaLogoFooter.png';
+import kadambaTreeImage from '../../assets/K Logo.png';
 
 const SLOW_CURTAIN_EASE = [0.45, 0, 0.2, 1];
 
 export default function TheatreCurtainReveal() {
   const shouldReduceMotion = useReducedMotion();
-  const [visible, setVisible] = useState(true);
-  const [opening, setOpening] = useState(false);
+  // Phases: 'loading' (white bg + tree + circle) -> 'curtain' (white fades out) -> 'opening' (curtain lifts) -> 'done'
+  const [phase, setPhase] = useState('loading');
 
   useEffect(() => {
     if (shouldReduceMotion) {
-      setVisible(false);
+      setPhase('done');
       return;
     }
 
-    // Lock body scroll while curtain is active
+    // Lock body scroll while preloader and curtain are active
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Branded intro moment, then hoist curtain slowly from bottom to top
-    const openTimer = setTimeout(() => {
-      setOpening(true);
-    }, 1050);
+    // 1. Finish circular loading on white background, then fade to reveal the curtain
+    const curtainTimer = setTimeout(() => {
+      setPhase('curtain');
+    }, 1200);
 
-    // Unmount overlay cleanly after slow-motion rise completes
+    // 2. After white loader fades out, hoist the curtain open
+    const openTimer = setTimeout(() => {
+      setPhase('opening');
+    }, 1550);
+
+    // 3. Unmount overlay cleanly after curtain finishes opening
     const doneTimer = setTimeout(() => {
       document.body.style.overflow = prevOverflow;
-      setVisible(false);
-    }, 3450);
+      setPhase('done');
+    }, 3550);
 
     return () => {
+      clearTimeout(curtainTimer);
       clearTimeout(openTimer);
       clearTimeout(doneTimer);
       document.body.style.overflow = prevOverflow;
     };
   }, [shouldReduceMotion]);
 
-  if (!visible || shouldReduceMotion) return null;
+  if (phase === 'done' || shouldReduceMotion) return null;
+
+  const isOpening = phase === 'opening';
 
   return (
     <div
@@ -45,55 +53,20 @@ export default function TheatreCurtainReveal() {
       className="pointer-events-auto fixed inset-0 z-[120] overflow-hidden"
       style={{ perspective: '1400px' }}
     >
-      {/* Rising Bottom-to-Top Velvet Stage Curtain */}
+      {/* Phase 2: Rising Bottom-to-Top Velvet Stage Curtain */}
       <motion.div
         initial={{ y: '0%', scaleY: 1, rotateX: 0 }}
         animate={
-          opening
+          isOpening
             ? { y: '-125%', scaleY: 0.9, rotateX: 6 }
             : { y: '0%', scaleY: 1, rotateX: 0 }
         }
-        transition={{ duration: 2.35, ease: SLOW_CURTAIN_EASE }}
+        transition={{ duration: 2.0, ease: SLOW_CURTAIN_EASE }}
         style={{ transformOrigin: 'top center' }}
-        className="curtain-velvet-stage relative flex h-full w-full flex-col items-center justify-center"
+        className="curtain-velvet-stage relative z-10 flex h-full w-full flex-col items-center justify-center"
       >
         {/* Subtle depth lighting gradient */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/25" />
-
-        {/* Center Branded Spotlight & Logo Intro */}
-        <AnimatePresence>
-          {!opening && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none relative z-10 flex flex-col items-center px-6 text-center"
-            >
-              <div className="flex flex-col items-center rounded-2xl border border-[#A6D957]/40 bg-[#263238]/80 px-8 py-7 shadow-2xl backdrop-blur-sm sm:px-12 sm:py-9">
-                <img
-                  src={kadambaFooterLogo}
-                  alt="Kadamba Software Private Limited"
-                  className="h-14 w-auto object-contain sm:h-18 md:h-20"
-                />
-                <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A6D957] sm:text-xs">
-                  Technology Rooted in Growth
-                </p>
-
-                {/* Sleek Branded Intro Progress Bar */}
-                <div className="mt-5 h-[2px] w-40 overflow-hidden rounded-full bg-white/15 sm:w-48">
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 0.95, ease: 'easeInOut' }}
-                    style={{ transformOrigin: 'left' }}
-                    className="h-full w-full bg-[#A6D957]"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         {/* Deep Curved Scalloped Draped Bottom Hem */}
         <svg
@@ -121,6 +94,89 @@ export default function TheatreCurtainReveal() {
           />
         </svg>
       </motion.div>
+
+      {/* Phase 1: White Background Preloader with Centered Tree & Circular Loader */}
+      <AnimatePresence>
+        {phase === 'loading' && (
+          <motion.div
+            key="white-preloader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: 'easeInOut' }}
+            className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white px-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52"
+            >
+              {/* Circular Track & Animated Progress Ring */}
+              <svg
+                viewBox="0 0 180 180"
+                className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+              >
+                <circle
+                  cx="90"
+                  cy="90"
+                  r="82"
+                  fill="none"
+                  stroke="#E5E7EB"
+                  strokeWidth="4"
+                />
+                <motion.circle
+                  cx="90"
+                  cy="90"
+                  r="82"
+                  fill="none"
+                  stroke="#57952D"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1.1, ease: 'easeInOut' }}
+                />
+              </svg>
+
+              {/* Rotating Accent Arc */}
+              <svg
+                viewBox="0 0 180 180"
+                className="pointer-events-none absolute inset-0 h-full w-full animate-spin"
+                style={{ animationDuration: '1.4s' }}
+              >
+                <circle
+                  cx="90"
+                  cy="90"
+                  r="74"
+                  fill="none"
+                  stroke="#A6D957"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeDasharray="70 395"
+                />
+              </svg>
+
+              {/* Centered Symmetrical Lush Green Tree with Roots */}
+              <div className="relative z-10 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-white p-3 sm:h-36 sm:w-36">
+                <img
+                  src={kadambaTreeImage}
+                  alt="Kadamba Software"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.15 }}
+              className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#57952D] sm:text-xs"
+            >
+              Technology Rooted in Growth
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -12,7 +12,7 @@ export const PRIVACY_POLICY = {
     {
       heading: 'Information Submitted Through Forms (Placeholder)',
       paragraphs: [
-        '[Details on information voluntarily submitted via Contact Us, Careers, or Newsletter forms, and how third-party form delivery services such as Web3Forms process those submissions.]',
+        '[Details on information voluntarily submitted via Contact Us, Careers, or Newsletter forms, and how third-party transactional email services such as Brevo process those submissions.]',
       ],
     },
     {

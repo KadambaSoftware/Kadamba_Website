@@ -22,6 +22,8 @@
     background-color: #FFFFFF;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: #57952D #F4F8F1;
+    scrollbar-width: thin;
   }
 
   body {
@@ -70,22 +72,22 @@
   }
 }
 
-/* Custom subtle scrollbar */
+/* Custom green scrollbar across every page */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #F4F8F1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #57952D;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #57952D;
+  background: #3E6E1E;
 }
 
 /* Theatre Curtain Velvet Pleat Texture (Kadamba Button Green #57952D) */
@@ -104,4 +106,54 @@
   box-shadow:
     inset 0 -48px 80px rgba(38, 70, 18, 0.45),
     0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle Natural Bird Wing-Beat Animations */
+@keyframes bird-wing-flap {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  35% {
+    transform: scaleY(0.32) rotate(-8deg);
+  }
+  55% {
+    transform: scaleY(-0.55) rotate(6deg);
+  }
+  80% {
+    transform: scaleY(0.65) rotate(-3deg);
+  }
+}
+
+@keyframes bird-glide-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-bird-wings {
+  transform-box: fill-box;
+  transform-origin: 50% 65%;
+  animation: bird-wing-flap var(--flap-duration, 0.72s) ease-in-out infinite;
+}
+
+.animate-bird-bob {
+  animation: bird-glide-bob 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bird-wings,
+  .animate-bird-bob {
+    animation: none !important;
+  }
+}
+
+/* Hide system cursor on desktop only when green bird cursor is active */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.bird-cursor-active,
+  body.bird-cursor-active * {
+    cursor: none !important;
+  }
 }

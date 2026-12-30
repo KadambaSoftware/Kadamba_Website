@@ -44,7 +44,7 @@ export default function ServicesPage() {
   return (
     <>
       {/* Clean Typographic Header (Consistent with other pages) */}
-      <section className="border-b border-[#E5E7EB] bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      <section className="bg-white pt-[clamp(6.5rem,12vw,9.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
         <div className="fluid-container">
           <FadeIn className="max-w-3xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#57952D] sm:text-sm">
@@ -93,18 +93,19 @@ export default function ServicesPage() {
 
       {/* Unique Alternating Full-Bleed Service Dossier Sections */}
       <div>
-        {visibleServices.map((service) => {
+        {visibleServices.map((service, visibleIdx) => {
           const originalIndex = SERVICES.findIndex((s) => s.id === service.id);
           const num = String(originalIndex + 1).padStart(2, '0');
           const isEven = originalIndex % 2 === 1;
+          const isGreenTint = visibleIdx % 2 === 0;
           const Icon = ICON_MAP[service.icon] || Code2;
 
           return (
             <article
               key={service.id}
               id={service.id}
-              className={`scroll-mt-24 border-b border-[#E5E7EB] py-14 sm:py-20 ${
-                isEven ? 'bg-[#F8FAFC]' : 'bg-white'
+              className={`scroll-mt-24 py-14 sm:py-20 ${
+                isGreenTint ? 'bg-[#F4F8F1]/55' : 'bg-white'
               }`}
             >
               <div className="fluid-container">
